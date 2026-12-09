@@ -86,6 +86,7 @@ local L = ns.L
 -- L.DEATH[20] = "Plz no dismiss. Revive."
 -- L.DEATH[21] = "Guess I'm a ghost pet now. Boo."
 -- L.DEATH[22] = "*falls over dramatically, one paw twitching*"
+-- L.FEED_MACRO_HELP = "Pet Pantry: use %s in a macro, or bind Feed Pet in Key Bindings."
 -- L.DEBUG_SAVED = "|cffffd24dPet Pantry:|r debug snapshot saved. Type /reload so it gets written to disk."
 -- L.DONE = "Done"
 -- L.DRAG_BUBBLE = "Drag me anywhere, then click Done"

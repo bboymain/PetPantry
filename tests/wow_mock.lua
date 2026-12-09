@@ -69,6 +69,16 @@ function methods:SetAttribute(name, value)
     self.attributes[name] = value
 end
 function methods:GetAttribute(name) return self.attributes[name] end
+function methods:IsObjectType(kind) return self.kind == kind end
+function methods:IsProtected() return self.protected or (self.template and self.template:find("Secure", 1, true) ~= nil) or false end
+function methods:IsForbidden() return self.forbidden or false end
+function EnumerateFrames(previous)
+    state.frameScans = (state.frameScans or 0) + (previous and 0 or 1)
+    if not previous then return state.frames[1] end
+    for i, f in ipairs(state.frames) do
+        if f == previous then return state.frames[i + 1] end
+    end
+end
 function methods:SetFrameRef(name, frame) self.refs[name] = frame end
 function methods:GetFrameRef(name) return self.refs[name] end
 function methods:RegisterEvent(name) self.events = self.events or {}; self.events[name] = true end
@@ -78,10 +88,12 @@ function methods:AddLine(text) table.insert(state.messages, tostring(text)) end
 methods.AddDoubleLine = methods.AddLine
 CreateFrame = widget
 UIParent, Minimap, GameTooltip = widget("Frame"), widget("Frame"), widget("Tooltip")
-PetFrame = widget("Button", "PetFrame")
+PetFrame = widget("Button", "PetFrame", UIParent, "SecureUnitButtonTemplate")
+PetFrame:SetAttribute("unit", "pet")
 PetFrame:SetAttribute("*type1", "target")
 PetFrame:SetAttribute("*type2", "togglemenu")
-EllesmereUIUnitFrames_Pet = widget("Button", "EllesmereUIUnitFrames_Pet")
+EllesmereUIUnitFrames_Pet = widget("Button", "EllesmereUIUnitFrames_Pet", UIParent, "SecureUnitButtonTemplate")
+EllesmereUIUnitFrames_Pet:SetAttribute("unit", "pet")
 function CreateColor(...) return {...} end
 function RegisterStateDriver(frame, name, condition)
     assert(condition == "[combat] combat; peace")
@@ -159,7 +171,14 @@ C_MerchantFrame = {GetItemInfo = function(i)
     return {price = state.merchant == "free" and 0 or 25, stackCount = 5}
 end}
 C_ChatInfo = {SendChatMessage = function(text, channel) table.insert(state.chat, {text, channel}) end}
-C_Timer = {NewTicker = function(_, fn) table.insert(state.tickers, fn) end}
+state.timers = {}
+C_Timer = {NewTicker = function(_, fn) table.insert(state.tickers, fn) end,
+    After = function(_, fn) table.insert(state.timers, fn) end}
+function runTimers()
+    local timers = state.timers
+    state.timers = {}
+    for _, fn in ipairs(timers) do fn() end
+end
 -- Removed legacy APIs deliberately stay nil.
 GetMerchantItemInfo, GetPetLoyalty, SendChatMessage, GetPetExperience = nil, nil, nil, nil
 

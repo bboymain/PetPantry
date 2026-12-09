@@ -1,5 +1,10 @@
 # Pet Pantry
 
+## 1.0.5 — Custom pet frames and macro help
+- Find compatible replacement pet unit buttons, including frames created by add-ons after login.
+- Restore the frame's own click action when feeding is unavailable or combat starts.
+- Added `/pantry feed` to show the secure `/click PetPantryButton LeftButton` macro and the existing keybind fallback.
+
 ## 1.0.4 — Performance and more personality
 - Avoid rewriting secure click attributes when the current food and binding are unchanged.
 - Skip bag scans and click re-arming for item-info, pet portrait, and pet XP-only updates.
