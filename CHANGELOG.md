@@ -1,5 +1,9 @@
 # Pet Pantry
 
+## 1.0.6 — Italian translation
+- Added Italian interface text and pet dialogue contributed by [Sairiin](https://github.com/Sairiin) ([PR #2](https://github.com/bboymain/PetPantry/pull/2)).
+- Added Italian help for the existing feed macro and keybind.
+
 ## 1.0.5 — Custom pet frames and macro help
 - Find compatible replacement pet unit buttons, including frames created by add-ons after login.
 - Restore the frame's own click action when feeding is unavailable or combat starts.
