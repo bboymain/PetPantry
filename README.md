@@ -11,6 +11,18 @@ Open `/pantry`, add food from your bags, and click your pet portrait to feed it.
 Choose a different click or a keybind in settings. Feeding is disabled during combat.
 Only listed foods are consumed, in priority order. `/pantry debug` saves a diagnostic snapshot.
 
+### Feeding without the pet frame
+
+Put this in a WoW macro and press it out of combat:
+
+```text
+/click PetPantryButton LeftButton
+```
+
+`/pantry feed` shows the macro text. Use the built-in **Pet Pantry → Feed Pet** keybind if your client blocks macro clicks. The macro and keybind use the same food priorities and happiness rules as the portrait.
+
+Pet Pantry also looks for replacement secure pet-unit buttons. Frames that use a different click system may still need the keybind or macro.
+
 ## Update on GitHub
 
 This repository is the source of truth. Edit the Lua/source files here and commit

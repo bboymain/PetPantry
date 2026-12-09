@@ -82,6 +82,89 @@ class ReleaseTests(unittest.TestCase):
                     assert(PetPantryButton:GetAttribute("type1") == "spell")
                 ''')
 
+    def test_third_party_pet_buttons_preserve_other_clicks_and_combat_actions(self):
+        lua = client('''
+            PetPantryDB = {foods = {117}}
+            CustomPet = CreateFrame("Button", "CustomPet", UIParent, "SecureUnitButtonTemplate")
+            CustomPet:SetAttribute("unit", "pet")
+            CustomPet:SetAttribute("type1", "target")
+            CustomPet:SetAttribute("type2", "togglemenu")
+            CustomPet:SetAttribute("spell1", 123)
+            CustomPet:SetAttribute("target-bag1", 2)
+            CustomPet:SetAttribute("target-slot1", 8)
+            PartyPet = CreateFrame("Button", "PartyPet", UIParent, "SecureUnitButtonTemplate")
+            PartyPet:SetAttribute("unit", "partypet1")
+            InsecurePet = CreateFrame("Button", "InsecurePet")
+            InsecurePet:SetAttribute("unit", "pet")
+            ForbiddenPet = CreateFrame("Button", "ForbiddenPet", UIParent, "SecureUnitButtonTemplate")
+            ForbiddenPet.forbidden = true
+        ''')
+        lua.execute('''
+            assert(CustomPet:GetAttribute("type1") == "spell")
+            assert(CustomPet:GetAttribute("type2") == "togglemenu")
+            assert(PartyPet.scripts.PreClick == nil and InsecurePet.scripts.PreClick == nil
+                and ForbiddenPet.scripts.PreClick == nil)
+            combat(true)
+            assert(CustomPet:GetAttribute("type1") == "target")
+            assert(CustomPet:GetAttribute("type2") == "togglemenu")
+            assert(CustomPet:GetAttribute("spell1") == 123)
+            assert(CustomPet:GetAttribute("target-bag1") == 2)
+            assert(CustomPet:GetAttribute("target-slot1") == 8)
+            combat(false)
+            assert(CustomPet:GetAttribute("type1") == "spell")
+            state.mood = 3
+            CustomPet.scripts.PreClick(CustomPet, "LeftButton")
+            assert(CustomPet:GetAttribute("type1") == "target")
+            assert(CustomPet:GetAttribute("spell1") == 123)
+            state.mood = 2
+            PetPantryDB.click = 2
+            fire("BAG_UPDATE_DELAYED")
+            assert(CustomPet:GetAttribute("type1") == "target")
+            assert(CustomPet:GetAttribute("type2") == "spell")
+            combat(true)
+            assert(CustomPet:GetAttribute("type2") == "togglemenu")
+        ''')
+
+    def test_late_custom_pet_button_discovery_is_deferred_and_combat_safe(self):
+        lua = client('PetPantryDB = {foods = {117}}')
+        lua.execute('''
+            local scans = state.frameScans
+            fire("BAG_UPDATE_DELAYED")
+            PetPantryButton.scripts.PreClick(PetPantryButton, "LeftButton")
+            assert(state.frameScans == scans)
+            combat(true)
+            fire("ADDON_LOADED", "CustomFrames")
+            fire("ADDON_LOADED", "CustomFrames_Style")
+            LatePet = CreateFrame("Button", nil, UIParent, "SecureUnitButtonTemplate")
+            state.secure = true
+            LatePet:SetAttribute("unit", "pet")
+            state.secure = false
+            assert(#state.timers == 1)
+            runTimers()
+            assert(LatePet.scripts.PreClick == nil and state.frameScans == scans)
+            combat(false)
+            runTimers()
+            assert(LatePet:GetAttribute("type1") == "spell")
+            LatePet:SetAttribute("unit", "target")
+            LatePet.scripts.PreClick(LatePet, "LeftButton")
+            assert(LatePet:GetAttribute("type1") == nil)
+        ''')
+
+    def test_macro_help_points_to_the_secure_feed_button(self):
+        lua = client('PetPantryDB = {foods = {2287, 117}}')
+        lua.execute('''
+            assert(not PetPantryUI:IsShown())
+            SlashCmdList.PETPANTRY("  Feed  ")
+            assert(hasText("/click PetPantryButton LeftButton"))
+            assert(not PetPantryUI:IsShown())
+            assert(PetPantryButton:GetAttribute("useOnKeyDown") == false)
+            assert(PetPantryButton:GetAttribute("spell1") == 6991)
+            assert(PetPantryButton:GetAttribute("target-slot1") == 2)
+            combat(true)
+            PetPantryButton.scripts.PreClick(PetPantryButton, "LeftButton")
+            assert(PetPantryButton:GetAttribute("type1") == nil)
+        ''')
+
     def test_happy_dead_missing_pet_or_locked_food_does_not_arm(self):
         for setup in ('state.mood = 3', 'state.pet = false', 'state.dead = true', 'state.locked = true'):
             with self.subTest(setup=setup):

@@ -60,13 +60,16 @@ local db
 local hooked, portraits, glows = {}, {}, {}
 local lowWarned
 local arm, onFeedClick
+local scanPetFrames = true
 local armedFood -- item the next feed will use
 
 -- Keybind target: Esc > Key Bindings > "Pet Pantry" (see Bindings.xml).
 local key = CreateFrame("Button", "PetPantryButton", UIParent, "SecureActionButtonTemplate")
 key:SetSize(1, 1)
 key:SetPoint("TOPLEFT")
-key:RegisterForClicks("AnyUp", "AnyDown") -- template acts on the one matching ActionButtonUseKeyDown
+key:RegisterForClicks("AnyUp", "AnyDown")
+-- /click sends a release. Use it for the keybind too, independent of the global CVar.
+key:SetAttribute("useOnKeyDown", false)
 key:HookScript("PreClick", function() arm(); onFeedClick(nil, "keybind") end)
 BINDING_HEADER_PETPANTRY = L.ADDON_NAME
 _G["BINDING_NAME_CLICK PetPantryButton:LeftButton"] = L.FEED_PET
@@ -80,11 +83,17 @@ combat:SetAttribute("_onstate-combat", [[
     local i = 1
     local frame = self:GetFrameRef("portrait" .. i)
     while frame do
-        frame:SetAttribute("type1", nil)
-        frame:SetAttribute("type2", nil)
-        frame:SetAttribute("shift-type1", nil)
-        frame:SetAttribute("ctrl-type1", nil)
-        frame:SetAttribute("alt-type1", nil)
+        local index = "borrow" .. i
+        if self:GetAttribute(index) then
+            for j = 1, 4 do
+                local k = index .. "_" .. j
+                local attr = self:GetAttribute(k .. "name")
+                if frame:GetAttribute(attr) == self:GetAttribute(k .. "written") then
+                    frame:SetAttribute(attr, self:GetAttribute(k .. "original"))
+                end
+            end
+            self:SetAttribute(index, nil)
+        end
         i = i + 1
         frame = self:GetFrameRef("portrait" .. i)
     end
@@ -213,28 +222,97 @@ local function checkLowFood()
 end
 
 ---------------------------------------------------------------- Arming
--- Protected attributes can only change out of combat; re-read bags on every click.
-arm = function()
-    if InCombatLockdown() or not db then return end
+-- Only hook protected pet unit buttons, not lookalike textures, player frames,
+-- party pets or non-interactive portraits. Known buttons also work on older clients.
+local function isPetButton(f)
+    if not f or (f.IsForbidden and f:IsForbidden()) or not f:IsObjectType("Button")
+        or not f:IsProtected() then return false end
+    local unit = f:GetAttribute("unit")
+    if issecretvalue and issecretvalue(unit) then return false end
+    return unit == "pet"
+end
+
+local function hookPortrait(f)
+    if hooked[f] then return end
+    local i = #portraits + 1
+    hooked[f] = true
+    portraits[i] = f
+    combat:SetFrameRef("portrait" .. i, f)
+    f:HookScript("PreClick", function(...)
+        arm()
+        if isPetButton(f) then onFeedClick(...) end
+    end)
+    f:HookScript("OnEnter", function(self)
+        if isPetButton(self) then addTooltip(self) end
+    end)
+    f:HookScript("OnShow", function() if db then arm() end end)
+    addGlow(f)
+end
+
+local function discoverPetFrames()
+    scanPetFrames = false
     for _, name in ipairs({"PetFrame", "EllesmereUIUnitFrames_Pet"}) do
         local f = _G[name]
-        if f and not hooked[f] then
-            hooked[f] = true
-            tinsert(portraits, f)
-            combat:SetFrameRef("portrait" .. #portraits, f)
-            f:HookScript("PreClick", arm)
-            f:HookScript("PreClick", function(...) onFeedClick(...) end)
-            f:HookScript("OnEnter", addTooltip)
-            addGlow(f)
+        if isPetButton(f) then hookPortrait(f) end
+    end
+    if not EnumerateFrames then return end
+    local f = EnumerateFrames()
+    while f do
+        if not hooked[f] and isPetButton(f) then hookPortrait(f) end
+        f = EnumerateFrames(f)
+    end
+end
+
+local feedAttrs = {"type", "spell", "target-bag", "target-slot"}
+
+local function restorePortrait(f, index)
+    if not combat:GetAttribute(index) then return end
+    for j = 1, #feedAttrs do
+        local k = index .. "_" .. j
+        local attr = combat:GetAttribute(k .. "name")
+        if f:GetAttribute(attr) == combat:GetAttribute(k .. "written") then
+            f:SetAttribute(attr, combat:GetAttribute(k .. "original"))
         end
     end
+    combat:SetAttribute(index, nil)
+end
+
+local function armPortrait(f, i, bag, slot)
+    local index = "borrow" .. i
+    local click = CLICKS[db.click]
+    if not bag or not isPetButton(f) or combat:GetAttribute(index) ~= db.click then
+        restorePortrait(f, index)
+    end
+    if not bag or not isPetButton(f) then return end
+    local active = combat:GetAttribute(index)
+    local values = {"spell", FEED_PET, bag, slot}
+    for j, suffix in ipairs(feedAttrs) do
+        local k = index .. "_" .. j
+        local attr = click[2] .. suffix .. click[3]
+        local before = f:GetAttribute(attr)
+        local written = values[j]
+        if not active or before ~= combat:GetAttribute(k .. "written") then
+            combat:SetAttribute(k .. "name", attr)
+            combat:SetAttribute(k .. "original", before)
+        end
+        if not active or combat:GetAttribute(k .. "written") ~= written then
+            combat:SetAttribute(k .. "written", written)
+        end
+        if before ~= written then f:SetAttribute(attr, written) end
+    end
+    if not active then combat:SetAttribute(index, db.click) end
+end
+
+-- Protected attributes can only change out of combat; refresh on each click.
+-- Scan for new frames only on lifecycle events, not on bag updates or clicks.
+arm = function()
+    if InCombatLockdown() or not db then return end
+    if scanPetFrames then discoverPetFrames() end
     local bag, slot, id = findFood()
     armedFood = id
     if db.skipHappy and happiness() == 3 then bag, slot = nil, nil end
-    for _, f in ipairs(portraits) do
-        for i, c in ipairs(CLICKS) do
-            if i == db.click then setFeed(f, c[2], c[3], bag, slot) else setFeed(f, c[2], c[3]) end
-        end
+    for i, f in ipairs(portraits) do
+        armPortrait(f, i, bag, slot)
     end
     setFeed(key, "", "1", bag, slot)
 end
@@ -476,7 +554,7 @@ end
 
 local lastJoke = 0
 onFeedClick = function(_, button)
-    if InCombatLockdown() or happiness() ~= 3 or GetTime() - lastJoke < 3 then return end
+    if not db or InCombatLockdown() or happiness() ~= 3 or GetTime() - lastJoke < 3 then return end
     local c = CLICKS[db.click]
     local mods = (IsAltKeyDown() and "alt-" or "") .. (IsControlKeyDown() and "ctrl-" or "")
         .. (IsShiftKeyDown() and "shift-" or "")
@@ -1097,8 +1175,18 @@ mm:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
 ---------------------------------------------------------------- Events
 local ev = CreateFrame("Frame")
+local scanQueued
+local function queuePetFrameScan()
+    if scanQueued then return end
+    scanQueued = true
+    C_Timer.After(0, function()
+        scanQueued = false
+        scanPetFrames = true
+        if db and not InCombatLockdown() then arm(); updateGlow() end
+    end)
+end
 for _, e in ipairs({"PLAYER_LOGIN", "PLAYER_ENTERING_WORLD", "BAG_UPDATE_DELAYED", "UNIT_PET",
-    "PLAYER_REGEN_ENABLED", "PLAYER_REGEN_DISABLED", "GET_ITEM_INFO_RECEIVED"}) do
+    "PLAYER_REGEN_ENABLED", "PLAYER_REGEN_DISABLED", "GET_ITEM_INFO_RECEIVED", "ADDON_LOADED"}) do
     ev:RegisterEvent(e)
 end
 for _, e in ipairs({"UNIT_HAPPINESS", "UNIT_PORTRAIT_UPDATE", "UNIT_LEVEL"}) do ev:RegisterUnitEvent(e, "pet") end
@@ -1137,6 +1225,11 @@ ev:SetScript("OnEvent", function(_, e, unit, _, spellID)
         SLASH_PETPANTRY1 = "/pfeed"
         SLASH_PETPANTRY2 = "/pantry"
         SlashCmdList.PETPANTRY = function(msg)
+            msg = (msg or ""):match("^%s*(.-)%s*$"):lower()
+            if msg == "feed" then
+                print(L.FEED_MACRO_HELP:format("/click PetPantryButton LeftButton"))
+                return
+            end
             if msg == "debug" then -- snapshot saved to the SavedVariables file on /reload, so nothing needs copying
                 local xp, nextXP = petXP()
                 local hp, hpMax = UnitHealth("pet"), UnitHealthMax("pet")
@@ -1158,6 +1251,10 @@ ev:SetScript("OnEvent", function(_, e, unit, _, spellID)
         end
     end
     if not db then return end
+    if e == "ADDON_LOADED" then queuePetFrameScan(); return end
+    if e == "PLAYER_ENTERING_WORLD" or e == "UNIT_PET" or e == "PLAYER_REGEN_ENABLED" then
+        queuePetFrameScan()
+    end
     if e == "UNIT_SPELLCAST_SUCCEEDED" then
         if unit ~= "player" or spellID ~= FEED_PET or not UnitExists("pet") then return end
         local name = UnitName("pet")
