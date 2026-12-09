@@ -1,1 +1,88 @@
-bmFtZTogUHVibGlzaCBQZXQgUGFudHJ5IHYxLjAuNQoKb246CiAgcHVzaDoKICAgIGJyYW5jaGVzOiBbbWFpbl0KICAgIHBhdGhzOgogICAgICAtIC5naXRodWIvd29ya2Zsb3dzL3B1Ymxpc2gtMS4wLjUueW1sCiAgd29ya2Zsb3dfZGlzcGF0Y2g6CgpwZXJtaXNzaW9uczoKICBjb250ZW50czogd3JpdGUKICBhY3Rpb25zOiB3cml0ZQoKam9iczoKICB0YWctYW5kLWRpc3BhdGNoOgogICAgaWY6IGdpdGh1Yi5ldmVudF9uYW1lID09ICdwdXNoJwogICAgcnVucy1vbjogdWJ1bnR1LWxhdGVzdAogICAgc3RlcHM6CiAgICAgIC0gdXNlczogYWN0aW9ucy9jaGVja291dEB2NAogICAgICAgIHdpdGg6CiAgICAgICAgICBmZXRjaC1kZXB0aDogMAogICAgICAtIHVzZXM6IGFjdGlvbnMvc2V0dXAtcHl0aG9uQHY1CiAgICAgICAgd2l0aDoKICAgICAgICAgIHB5dGhvbi12ZXJzaW9uOiAnMy4xMicKICAgICAgICAgIGNhY2hlOiBwaXAKICAgICAgICAgIGNhY2hlLWRlcGVuZGVuY3ktcGF0aDogcmVxdWlyZW1lbnRzLWRldi50eHQKICAgICAgLSBuYW1lOiBWZXJpZnkgdmVyc2lvbiBhbmQgcmVncmVzc2lvbiB0ZXN0cwogICAgICAgIHJ1bjogfAogICAgICAgICAgZ2l0IGRpZmYgLS1leGl0LWNvZGUgYmYwZDE1NDkyZjQxNjMyNTE1NGRhMWYxMDZlMzBiYWNmOTI4NTZmYyBIRUFEIC0tIC4gJzooZXhjbHVkZSkuZ2l0aHViL3dvcmtmbG93cy9wdWJsaXNoLTEuMC41LnltbCcKICAgICAgICAgIGdyZXAgLXF4ICcjIyBWZXJzaW9uOiAxLjAuNScgUGV0UGFudHJ5LnRvYwogICAgICAgICAgcHl0aG9uIC1tIHBpcCBpbnN0YWxsIC1yIHJlcXVpcmVtZW50cy1kZXYudHh0CiAgICAgICAgICBweXRob24gdGVzdHMvdGVzdF9yZWxlYXNlLnB5CiAgICAgIC0gbmFtZTogQ3JlYXRlIHYxLjAuNSByZWxlYXNlIHRhZwogICAgICAgIHJ1bjogfAogICAgICAgICAgaWYgZ2l0IHJldi1wYXJzZSAtcSAtLXZlcmlmeSByZWZzL3RhZ3MvdjEuMC41ID4vZGV2L251bGw7IHRoZW4KICAgICAgICAgICAgZWNobyAiOjplcnJvcjo6djEuMC41IGFscmVhZHkgZXhpc3RzOyByZWZ1c2luZyB0byByZXRhZyBhIHJlbGVhc2UuIgogICAgICAgICAgICBleGl0IDEKICAgICAgICAgIGZpCiAgICAgICAgICBnaXQgY29uZmlnIHVzZXIubmFtZSAnZ2l0aHViLWFjdGlvbnNbYm90XScKICAgICAgICAgIGdpdCBjb25maWcgdXNlci5lbWFpbCAnNDE4OTgyODIrZ2l0aHViLWFjdGlvbnNbYm90XUB1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20nCiAgICAgICAgICBnaXQgdGFnIC1hIHYxLjAuNSAtbSAnUGV0IFBhbnRyeSAxLjAuNSBjdXN0b20gcGV0IGZyYW1lcyBhbmQgbWFjcm8gaGVscCcKICAgICAgICAgIGdpdCBwdXNoIG9yaWdpbiByZWZzL3RhZ3MvdjEuMC41CiAgICAgIC0gbmFtZTogU3RhcnQgdGFnZ2VkIHB1YmxpY2F0aW9uIHJ1bgogICAgICAgIGVudjoKICAgICAgICAgIEdIX1RPS0VOOiAke3sgZ2l0aHViLnRva2VuIH19CiAgICAgICAgcnVuOiBnaCB3b3JrZmxvdyBydW4gcHVibGlzaC0xLjAuNS55bWwgLS1yZWYgdjEuMC41CgogIHB1Ymxpc2g6CiAgICBpZjogZ2l0aHViLmV2ZW50X25hbWUgPT0gJ3dvcmtmbG93X2Rpc3BhdGNoJyAmJiBnaXRodWIucmVmID09ICdyZWZzL3RhZ3MvdjEuMC41JwogICAgcnVucy1vbjogdWJ1bnR1LWxhdGVzdAogICAgc3RlcHM6CiAgICAgIC0gdXNlczogYWN0aW9ucy9jaGVja291dEB2NAogICAgICAgIHdpdGg6CiAgICAgICAgICBmZXRjaC1kZXB0aDogMAogICAgICAtIHVzZXM6IGFjdGlvbnMvc2V0dXAtcHl0aG9uQHY1CiAgICAgICAgd2l0aDoKICAgICAgICAgIHB5dGhvbi12ZXJzaW9uOiAnMy4xMicKICAgICAgICAgIGNhY2hlOiBwaXAKICAgICAgICAgIGNhY2hlLWRlcGVuZGVuY3ktcGF0aDogcmVxdWlyZW1lbnRzLWRldi50eHQKICAgICAgLSBuYW1lOiBWZXJpZnkgdmVyc2lvbiBhbmQgcnVuIHJlZ3Jlc3Npb24gdGVzdHMKICAgICAgICBydW46IHwKICAgICAgICAgIGdpdCBkaWZmIC0tZXhpdC1jb2RlIGJmMGQxNTQ5MmY0MTYzMjUxNTRkYTFmMTA2ZTMwYmFjZjkyODU2ZmMgSEVBRCAtLSAuICc6KGV4Y2x1ZGUpLmdpdGh1Yi93b3JrZmxvd3MvcHVibGlzaC0xLjAuNS55bWwnCiAgICAgICAgICBncmVwIC1xeCAnIyMgVmVyc2lvbjogMS4wLjUnIFBldFBhbnRyeS50b2MKICAgICAgICAgIHB5dGhvbiAtbSBwaXAgaW5zdGFsbCAtciByZXF1aXJlbWVudHMtZGV2LnR4dAogICAgICAgICAgcHl0aG9uIHRlc3RzL3Rlc3RfcmVsZWFzZS5weQogICAgICAtIG5hbWU6IEJ1aWxkIFpJUCB3aXRob3V0IHVwbG9hZGluZwogICAgICAgIHVzZXM6IEJpZ1dpZ3NNb2RzL3BhY2thZ2VyQHYyCiAgICAgICAgd2l0aDoKICAgICAgICAgIGFyZ3M6IC1kIC1nIDEuNjAuMQogICAgICAgICAgcGFuZG9jOiAnZmFsc2UnCiAgICAgIC0gbmFtZTogVmVyaWZ5IHBhY2thZ2VkIGFkZG9uCiAgICAgICAgcnVuOiBweXRob24gdG9vbHMvY2hlY2tfcGFja2FnZS5weSAucmVsZWFzZQogICAgICAtIG5hbWU6IFJlcXVpcmUgQ3Vyc2VGb3JnZSB1cGxvYWQgY3JlZGVudGlhbAogICAgICAgIGVudjoKICAgICAgICAgIENGX0FQSV9UT0tFTjogJHt7IHNlY3JldHMuQ0ZfQVBJX1RPS0VOIH19CiAgICAgICAgcnVuOiB8CiAgICAgICAgICBpZiBbIC16ICIkQ0ZfQVBJX1RPS0VOIiBdOyB0aGVuCiAgICAgICAgICAgIGVjaG8gIjo6ZXJyb3I6OkNGX0FQSV9UT0tFTiBpcyB1bmF2YWlsYWJsZS4iCiAgICAgICAgICAgIGV4aXQgMQogICAgICAgICAgZmkKICAgICAgLSBuYW1lOiBQdWJsaXNoIHJlbGVhc2UgdG8gQ3Vyc2VGb3JnZSBhbmQgR2l0SHViCiAgICAgICAgdXNlczogQmlnV2lnc01vZHMvcGFja2FnZXJAdjIKICAgICAgICB3aXRoOgogICAgICAgICAgYXJnczogLXAgMTcyMDA0MSAtZyAxLjYwLjEKICAgICAgICAgIHBhbmRvYzogJ2ZhbHNlJwogICAgICAgIGVudjoKICAgICAgICAgIENGX0FQSV9UT0tFTjogJHt7IHNlY3JldHMuQ0ZfQVBJX1RPS0VOIH19CiAgICAgICAgICBHSF9BUElfVE9LRU46ICR7eyBzZWNyZXRzLkdJVEhVQl9UT0tFTiB9fQo=
+name: Publish Pet Pantry v1.0.5
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-1.0.5.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  tag-and-dispatch:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Verify version and regression tests
+        run: |
+          git diff --exit-code bf0d15492f416325154da1f106e30bacf92856fc HEAD -- . ':(exclude).github/workflows/publish-1.0.5.yml'
+          grep -qx '## Version: 1.0.5' PetPantry.toc
+          python -m pip install -r requirements-dev.txt
+          python tests/test_release.py
+      - name: Create v1.0.5 release tag
+        run: |
+          if git rev-parse -q --verify refs/tags/v1.0.5 >/dev/null; then
+            echo "::error::v1.0.5 already exists; refusing to retag a release."
+            exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git tag -a v1.0.5 -m 'Pet Pantry 1.0.5 custom pet frames and macro help'
+          git push origin refs/tags/v1.0.5
+      - name: Start tagged publication run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-1.0.5.yml --ref v1.0.5
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/tags/v1.0.5'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Verify version and run regression tests
+        run: |
+          git diff --exit-code bf0d15492f416325154da1f106e30bacf92856fc HEAD -- . ':(exclude).github/workflows/publish-1.0.5.yml'
+          grep -qx '## Version: 1.0.5' PetPantry.toc
+          python -m pip install -r requirements-dev.txt
+          python tests/test_release.py
+      - name: Build ZIP without uploading
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -d -g 1.60.1
+          pandoc: 'false'
+      - name: Verify packaged addon
+        run: python tools/check_package.py .release
+      - name: Require CurseForge upload credential
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          if [ -z "$CF_API_TOKEN" ]; then
+            echo "::error::CF_API_TOKEN is unavailable."
+            exit 1
+          fi
+      - name: Publish release to CurseForge and GitHub
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -p 1720041 -g 1.60.1
+          pandoc: 'false'
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          GH_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
